@@ -78,19 +78,21 @@ const Experience = () => {
                 <div className="exp-timeline relative pl-4 sm:pl-8 ml-2 sm:ml-4">
                     {/* The Background Line */}
                     <div className="absolute top-0 bottom-0 left-0 w-[2px] bg-white/10"></div>
-                    
+
                     {/* The Animated Accent Line */}
                     <div className="exp-line absolute top-0 bottom-0 left-0 w-[2px] bg-accent origin-top scale-y-0"></div>
 
                     {/* Top Dot */}
                     <div className="absolute -left-[3px] top-0 w-2 h-2 bg-accent rounded-full shadow-[0_0_10px_#8b5cf6] z-10"></div>
-                    
+
                     <div className="exp-info mb-12 relative z-10">
-                        <div className="flex flex-col md:flex-row md:items-center justify-between mb-2">
+                        <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-2">
                             <h3 className="text-xl sm:text-2xl font-bold text-white">Eagle In Cloud</h3>
-                            <span className="text-xs font-mono text-white/30 uppercase tracking-widest">11 Months</span>
+                            <span className="inline-flex w-fit items-center px-3 py-1 rounded-full bg-accent/15 border border-accent/40 text-xs font-mono font-semibold text-white uppercase tracking-widest">
+                                11 Months
+                            </span>
                         </div>
-                        <p className="text-accent font-medium mb-8">Full Stack and Python Developer Intern</p>
+                        <p className="text-accent font-medium mb-8">Software Engineer</p>
                     </div>
 
                     <ul className="exp-list space-y-4 sm:space-y-6">

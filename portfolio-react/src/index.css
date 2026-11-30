@@ -371,5 +371,16 @@ main, #bg-canvas {
   box-shadow: 0 8px 20px rgba(139, 92, 246, 0.35);
 }
 
+/* Keep dark theme on Chrome/Edge autofilled inputs */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #17171a inset !important;
+  -webkit-text-fill-color: #ffffff !important;
+  caret-color: #ffffff;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
 
 
