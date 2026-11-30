@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -60,13 +60,12 @@ const Experience = () => {
     }, []);
 
     const experiences = [
-        "Developed and maintained full-stack web applications using Django, React, and Tailwind CSS",
-        "Built a Tally ERP system with Django backend and responsive frontend",
-        "Developed a Lead Management System for workflow automation",
-        "Created a School Management System with REST APIs and role-based access",
-        "Redesigned company website UI for better usability and responsiveness",
-        "Built and integrated REST APIs using Django REST Framework",
-        "Optimized database queries and improved performance using Django ORM"
+        "Developed and deployed 4+ full-stack web applications focused on role-based user management, workflow automation, and responsive web experiences",
+        "Built a Django-based Tally ERP system with RBAC, accounting modules, user management, PostgreSQL integration, and financial record management",
+        "Developed a School Management System with secure login, authentication, authorization, REST APIs, student record management, and multi-level access control",
+        "Redesigned the Eagle In Cloud website using React.js and Tailwind CSS, improving navigation, accessibility, responsiveness, and cross-device user experience",
+        "Built and integrated RESTful APIs using Django REST Framework with JWT authentication and Postman API testing",
+        "Optimized database queries and data modeling with PostgreSQL, SQLite, and Django ORM"
     ];
 
     return (
@@ -89,7 +88,7 @@ const Experience = () => {
                     <div className="exp-info mb-12 relative z-10">
                         <div className="flex flex-col md:flex-row md:items-center justify-between mb-2">
                             <h3 className="text-xl sm:text-2xl font-bold text-white">Eagle In Cloud</h3>
-                            <span className="text-xs font-mono text-white/30 uppercase tracking-widest">Jan 2026 — Apr 2026</span>
+                            <span className="text-xs font-mono text-white/30 uppercase tracking-widest">11 Months</span>
                         </div>
                         <p className="text-accent font-medium mb-8">Full Stack and Python Developer Intern</p>
                     </div>
