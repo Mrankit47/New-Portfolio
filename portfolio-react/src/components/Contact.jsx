@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState } from 'react';
 import ReactDOM from 'react-dom';
 import emailjs from '@emailjs/browser';
 import gsap from 'gsap';
@@ -86,9 +86,17 @@ const ContactModal = ({ isOpen, onClose, handleSubmit, isSending, status }) => {
                     </button>
                     
                     {status.text && (
-                        <p className={`text-center text-[10px] font-mono mt-4 py-2 border ${status.type === 'error' ? 'border-red-500/50 text-red-400' : 'border-accent/50 text-accent'}`}>
-                            {status.text}
-                        </p>
+                        <div className={`text-center text-[11px] font-mono mt-4 py-2.5 px-3 border ${status.type === 'error' ? 'border-red-500/50 text-red-400 bg-red-500/5' : 'border-accent/50 text-accent bg-accent/5'}`}>
+                            <p>{status.text}</p>
+                            {status.type === 'error' && (
+                                <a
+                                    href="mailto:ankitkushwah0210k@gmail.com?subject=Portfolio%20Inquiry"
+                                    className="inline-block mt-1.5 text-white underline hover:text-accent transition-colors"
+                                >
+                                    Or email directly: ankitkushwah0210k@gmail.com
+                                </a>
+                            )}
+                        </div>
                     )}
                 </form>
             </div>
@@ -137,14 +145,43 @@ const Contact = () => {
         const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
         const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
-        emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, e.target, PUBLIC_KEY)
+        if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
+            setStatus({ text: 'Email service is not configured. Please email directly below.', type: 'error' });
+            setIsSending(false);
+            return;
+        }
+
+        const formData = new FormData(e.target);
+        const name = (formData.get('user_name') || '').toString().trim();
+        const email = (formData.get('user_email') || '').toString().trim();
+        const mobile = (formData.get('user_mobile') || '').toString().trim();
+        const rawMessage = (formData.get('message') || '').toString().trim();
+
+        const templateParams = {
+            name,
+            from_name: name,
+            user_name: name,
+            email,
+            from_email: email,
+            user_email: email,
+            reply_to: email,
+            mobile,
+            user_mobile: mobile,
+            title: `Portfolio Inquiry from ${name}`,
+            message: `Name: ${name}\nEmail: ${email}\nMobile: ${mobile}\n\nMessage:\n${rawMessage}`,
+        };
+
+        emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams, PUBLIC_KEY)
             .then(() => {
                 setStatus({ text: 'Success! I will get back to you shortly.', type: 'success' });
                 e.target.reset();
                 setTimeout(() => toggleModal(false), 2500);
             }, (error) => {
-                console.error('FAILED...', error);
-                setStatus({ text: 'Error sending message. Please try again.', type: 'error' });
+                console.error('EmailJS FAILED:', error);
+                const msg = error?.status === 412
+                    ? 'Email service needs Gmail reconnection in EmailJS.'
+                    : 'Error sending message. Please try again.';
+                setStatus({ text: msg, type: 'error' });
             })
             .finally(() => {
                 setIsSending(false);
